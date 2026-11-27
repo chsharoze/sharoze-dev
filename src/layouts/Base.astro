@@ -16,6 +16,8 @@ const canonical = new URL(Astro.url.pathname, 'https://sharoze.dev').href;
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  <!-- Cloudflare Web Analytics: cookieless, no consent banner needed -->
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b28e8ca50e943bf81ca152f3c46bd18"}'></script>
   <style is:global>
     :root { --bg:#0b0b0c; --text:#f0f0f0; --muted:#9a9a9a; --accent:#f5a623; --glass:rgba(255,255,255,.045); --glass-hi:rgba(255,255,255,.075); --edge:rgba(255,255,255,.09); }
     *,*::before,*::after { box-sizing:border-box; }
