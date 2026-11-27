@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+const groups = [
+  ['Agents and models', [
+    ['Claude Code', 'Main working environment: orchestration, multi-file changes, reviews and deploys.'],
+    ['Codex', 'Executor and reviewer for scoped builds, always on a safe copy, checked before anything ships.'],
+    ['Gemini via agy', 'Open-web research, image generation and live-browser audits.'],
+    ['Command Code', 'Cross-model second opinions from DeepSeek, Kimi, GLM and Qwen.'],
+    ['NVIDIA NIM', 'Nemotron for quick extra review passes.'],
+    ['cli-relay', 'My own router that resumes named sessions across all of the above.'],
+  ]],
+  ['HubSpot', [
+    ['HubSpot CLI and developer projects', 'Apps, UI extensions and custom-coded workflow actions.'],
+    ['HubSpot APIs', 'CRM, properties, associations, limits and workflows, checked against the current API surface before I build.'],
+  ]],
+  ['Infrastructure', [
+    ['Cloudflare Workers', 'MCP servers and static sites, including this one.'],
+    ['Docker on a small VPS', 'n8n automations, a Postgres and Grafana trend dashboard for my sites, and a self-hosted memory server for my agents.'],
+    ['WordPress with Astra', 'Two product sites, built from HTML sections kept in git.'],
+  ]],
+  ['Desk', [
+    ['MacBook Pro M1', 'Everything runs from here.'],
+    ['VS Code', 'Editor, with a task tracker extension I built for long agent sessions.'],
+  ]],
+] as const;
+---
+<Base title="Uses | sharoze.dev" description="The agents, models, HubSpot tooling and infrastructure Sharoze Iftikhar works with.">
+  <h1 style="font-size:2.4rem">Uses</h1>
+  <p class="muted" style="max-width:680px">What I work with day to day. Several models check each other's work, and nothing an agent produces ships until I've reviewed it.</p>
+  {groups.map(([g, items]) => (
+    <section class="glass group">
+      <h2>{g}</h2>
+      <dl>{items.map(([k, v]) => <><dt>{k}</dt><dd class="muted">{v}</dd></>)}</dl>
+    </section>
+  ))}
+</Base>
+<style>
+  .group { padding:22px; margin-top:18px; } .group h2 { font-size:1.35rem; margin-bottom:8px; }
+  dl { margin:0; display:grid; grid-template-columns:minmax(160px,240px) 1fr; gap:8px 20px; }
+  dt { font-weight:500; } dd { margin:0; }
+  @media (max-width:560px) { dl { grid-template-columns:1fr; } dd { margin-bottom:8px; } }
+</style>

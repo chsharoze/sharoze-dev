@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sharoze-dev",
+  "compatibility_date": "2026-11-20",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page", "html_handling": "force-trailing-slash" },
+  "routes": [{ "pattern": "sharoze.dev", "custom_domain": true }]
+}

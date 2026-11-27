@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { liveFacts } from '../lib/live';
+const f = await liveFacts();
+const cards = [
+  { name: 'Enforced Approval', href: 'https://sharozeiftikhar.com/enforced-approval/', repo: 'https://github.com/chsharoze/enforced-approval',
+    line: "An open draft spec for servers that refuse an AI agent's write until a person approves that exact change.",
+    tags: ['spec', 'MCP', 'audit'], stat: f.spec ? `Draft v${f.spec} · DOI` : 'Draft · DOI', status: null },
+  { name: 'cli-relay', href: 'https://www.npmjs.com/package/cli-relay', repo: 'https://github.com/chsharoze/cli-relay',
+    line: 'A persistent CLI router that resumes named sessions across AI coding-agent backends.',
+    tags: ['Node.js', 'Codex', 'Claude Code'], stat: f.cliRelay ? `npm v${f.cliRelay}` : 'npm', status: null },
+  { name: 'revopsdev-mcp', href: 'https://github.com/revopsdev/revopsdev-mcp', repo: 'https://github.com/revopsdev/revopsdev-mcp',
+    line: 'A remote MCP server that gives AI assistants my availability, meeting requests and reviewed HubSpot notes.',
+    tags: ['Cloudflare Workers', 'MCP', 'HubSpot'], stat: f.mcpTools ? `${f.mcpTools} tools live` : 'endpoint', status: f.mcpTools != null },
+  { name: 'NetworkDays', href: 'https://networkdays.io/', repo: null,
+    line: 'A HubSpot app I built and operate, with workflow actions for business days and holidays.',
+    tags: ['HubSpot app', 'workflow actions'], stat: 'networkdays.io', status: f.ndUp },
+  { name: 'RevenueOperations.si', href: 'https://revenueoperations.si/', repo: 'https://github.com/chsharoze/revenueoperations-si',
+    line: 'Reviewed HubSpot gotchas and RevOps notes, each with the date it was last checked.',
+    tags: ['Astro', 'notes', 'HubSpot'], stat: 'notes', status: f.roUp },
+];
+const short = [['/gh','GitHub'],['/spec','Enforced Approval'],['/cal','Book a call'],['/ro','HubSpot notes'],['/npm','cli-relay on npm'],['/in','LinkedIn'],['/orcid','ORCID']];
+const jsonld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'ProfilePage', '@id': 'https://sharoze.dev/#page', url: 'https://sharoze.dev/', name: 'Sharoze Iftikhar: builds',
+    mainEntity: { '@id': 'https://sharozeiftikhar.com/#person' }, dateModified: f.checkedAt },
+  { '@type': 'Person', '@id': 'https://sharozeiftikhar.com/#person', name: 'Sharoze Iftikhar', url: 'https://sharozeiftikhar.com/' },
+  { '@type': 'ItemList', name: 'Projects', itemListElement: cards.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: c.href })) },
+]};
+---
+<Base title="Sharoze Iftikhar: HubSpot apps, MCP servers and agent tooling" description="What Sharoze Iftikhar builds: an open approval spec for AI agents, a CLI router for coding agents, an MCP server and HubSpot apps." jsonld={jsonld}>
+  <header class="hero">
+    <p class="mono muted">sharoze iftikhar</p>
+    <h1>I build HubSpot apps, MCP servers and the controls that let AI agents work in a CRM safely.</h1>
+    <p class="muted">RevOps consultant and AI solutions architect. HubSpot Certified Trainer. This page lists what I build; the rest is at <a href="https://sharozeiftikhar.com/">sharozeiftikhar.com</a>.</p>
+  </header>
+  <section class="grid">
+    {cards.map((c) => (
+      <article class="card glass">
+        <div class="head">
+          <h2><a href={c.href}>{c.name}</a></h2>
+          {c.status !== null && <span class={`dot ${c.status ? 'on' : 'off'}`} title={c.status ? `Answered on ${f.checkedAt}` : `No answer on ${f.checkedAt}`}></span>}
+        </div>
+        <p>{c.line}</p>
+        <div class="foot">
+          <span class="tags">{c.tags.map((t) => <span class="tag mono">{t}</span>)}</span>
+          <span class="mono muted">{c.stat}{c.repo && <> · <a href={c.repo}>code</a></>}</span>
+        </div>
+      </article>
+    ))}
+  </section>
+  <section class="short glass">
+    <h2>Short links</h2>
+    <ul>{short.map(([p, l]) => <li><a class="mono" href={p}>sharoze.dev{p}</a> <span class="muted">{l}</span></li>)}</ul>
+  </section>
+  <p class="mono muted checked">Versions and status checked {f.checkedAt}.</p>
+</Base>
+<style>
+  .hero { max-width:760px; margin-bottom:44px; }
+  .hero h1 { font-size:clamp(1.9rem,4.4vw,2.9rem); margin:10px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  .card { padding:22px 22px 18px; display:flex; flex-direction:column; transition:background .2s, border-color .2s, transform .2s; }
+  .card:hover { background:var(--glass-hi); border-color:rgba(245,166,35,.35); transform:translateY(-2px); }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .card h2 { font-size:1.45rem; } .card h2 a { color:var(--text); }
+  .card p { margin:10px 0 18px; flex:1; color:#d6d6d6; }
+  .foot { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; }
+  .tag { display:inline-block; border:1px solid var(--edge); border-radius:999px; padding:1px 9px; margin:0 6px 6px 0; color:var(--muted); }
+  .dot { width:9px; height:9px; border-radius:50%; flex:none; } .dot.on { background:#3ddc84; box-shadow:0 0 10px #3ddc84; } .dot.off { background:#777; }
+  .short { margin-top:22px; padding:22px; } .short h2 { font-size:1.3rem; margin-bottom:10px; }
+  .short ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:6px 18px; }
+  .checked { margin-top:18px; }
+</style>
