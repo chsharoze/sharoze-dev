@@ -20,5 +20,6 @@ export async function liveFacts() {
     mcpTools: Array.isArray(mcp?.result?.tools) ? mcp.result.tools.length : null,
     ndUp: nd, roUp: ro,
     checkedAt: new Date().toISOString().slice(0, 10),
+    checkedAtIso: new Date().toISOString(),
   };
 }

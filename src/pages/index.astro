@@ -22,7 +22,7 @@ const cards = [
 const short = [['/gh','GitHub'],['/spec','Enforced Approval'],['/cal','Book a call'],['/ro','HubSpot notes'],['/npm','cli-relay on npm'],['/in','LinkedIn'],['/orcid','ORCID']];
 const jsonld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'ProfilePage', '@id': 'https://sharoze.dev/#page', url: 'https://sharoze.dev/', name: 'Sharoze Iftikhar: builds',
-    mainEntity: { '@id': 'https://sharozeiftikhar.com/#person' }, dateModified: f.checkedAt },
+    mainEntity: { '@id': 'https://sharozeiftikhar.com/#person' }, dateModified: f.checkedAtIso },
   { '@type': 'Person', '@id': 'https://sharozeiftikhar.com/#person', name: 'Sharoze Iftikhar', url: 'https://sharozeiftikhar.com/' },
   { '@type': 'ItemList', name: 'Projects', itemListElement: cards.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: c.href })) },
 ]};
