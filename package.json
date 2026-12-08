@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy && /Users/sharoze/Projects/index-watch/index-watch after-deploy sharoze.dev"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
